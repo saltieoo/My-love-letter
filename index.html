@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,302 +14,272 @@ body {
   margin: 0;
   font-family: Georgia, serif;
   background: #fff0f5;
-  color: #873b58;
+  color: #8b4561;
   text-align: center;
   overflow-x: hidden;
-}
-
-.page {
-  min-height: 100vh;
-  padding: 45px 20px;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.page.active { display: flex; }
-
-h1 {
-  font-size: 35px;
-  color: #c05278;
-}
-
-p { line-height: 1.7; }
-
-.ribbon {
-  color: #d66c91;
-  font-size: 28px;
-}
-
-.flower {
-  border: none;
-  background: transparent;
-  font-size: 110px;
-  cursor: pointer;
-  animation: float 2s infinite ease-in-out;
-}
-
-@keyframes float {
-  50% { transform: translateY(-12px); }
-}
-
-button {
-  font-family: Georgia, serif;
-  cursor: pointer;
-}
-
-.main-btn {
-  background: #d96e94;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 30px;
-  font-size: 16px;
-  margin: 12px;
-}
-
-input {
-  padding: 14px;
-  border: 1px solid #d98ba7;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 20px;
-  width: 180px;
-  letter-spacing: 6px;
-}
-
-.letter {
-  background: #fffafc;
-  padding: 30px 24px;
-  border: 2px solid #e9a9bd;
-  border-radius: 15px;
-  max-width: 500px;
-  width: 100%;
-  text-align: left;
-  box-shadow: 0 8px 25px #d98ba733;
-}
-
-.letter h2 { text-align: center; }
-
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  width: 100%;
-  max-width: 450px;
-  margin: 20px auto;
-}
-
-.photo {
-  background: #f9dce7;
-  border: 5px solid white;
-  min-height: 145px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 35px;
-  border-radius: 5px;
-  box-shadow: 0 3px 10px #0001;
-}
-
-.photo img {
-  width: 100%;
-  height: 145px;
-  object-fit: cover;
 }
 
 .snow {
   position: fixed;
   top: -20px;
   color: white;
+  font-size: 18px;
+  animation: fall linear infinite;
+  z-index: 5;
   pointer-events: none;
-  z-index: 10;
-  animation: fall linear forwards;
 }
 
 @keyframes fall {
-  to { transform: translateY(110vh); }
+  to { transform: translateY(110vh) rotate(360deg); }
 }
 
-.footer {
+header {
+  padding: 55px 15px 25px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  color: #c04d79;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #ad7186;
+}
+
+.rose {
+  font-size: 35px;
+  margin: 12px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+.envelope {
+  background: #f5b5cb;
+  border: 3px solid #e99ab7;
+  border-radius: 15px;
+  padding: 35px 20px;
+  margin: 25px auto;
+  max-width: 420px;
+  box-shadow: 0 8px 25px #dca0b544;
+}
+
+.envelope button {
+  border: none;
+  background: #c94f7b;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.envelope button:active {
+  transform: scale(.96);
+}
+
+.letter {
+  display: none;
+  background: #fffafc;
+  border: 2px solid #edc0d0;
+  border-radius: 15px;
+  padding: 30px 22px;
+  margin: 25px auto;
+  max-width: 650px;
+  line-height: 1.9;
+  box-shadow: 0 8px 25px #dca0b533;
+  text-align: left;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter h2 {
+  text-align: center;
+  color: #c04d79;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 40px 0;
+}
+
+.photo {
+  background: white;
+  padding: 9px 9px 25px;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px #9e587522;
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(2) { transform: rotate(3deg); }
+.photo:nth-child(3) { transform: rotate(-1deg); }
+
+.photo img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.photo p {
   font-size: 13px;
-  margin-top: 30px;
-  color: #bb7990;
+  margin: 12px 0 0;
+}
+
+h2.section {
+  color: #c04d79;
+  margin-top: 45px;
+}
+
+footer {
+  padding: 40px 15px;
+  font-size: 14px;
+  color: #ad7186;
+}
+
+@media(max-width: 550px) {
+  .photos {
+    grid-template-columns: 1fr;
+    max-width: 310px;
+    margin: 35px auto;
+    gap: 25px;
+  }
+
+  .photo img { height: 270px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1: WELCOME -->
-
-<section id="welcome" class="page active">
-  <div class="ribbon">୨୧ ♡ ୨୧</div>
-  <p>❄️ A little Christmas surprise ❄️</p>
-  <h1>Hi, my Darling! ♡</h1>
-
-  <p>I made something special just for you.</p>
-
-  <button class="flower" onclick="showPage('password')">
-    💐
-  </button>
-
-  <p>Tap the flowers to open your surprise ♡</p>
-  <div class="ribbon">🎀 🌹 🎀</div>
-  <div class="footer">Made with love, just for you.</div>
-</section>
-
-<!-- PAGE 2: PASSWORD -->
-
-<section id="password" class="page">
-  <div class="ribbon">🎀 ♡ 🎀</div>
-  <h1>A Little Secret</h1>
-
-  <p>Enter our special four-digit code, darling.</p>
-
-  <input
-    id="secretCode"
-    type="password"
-    inputmode="numeric"
-    maxlength="4"
-    placeholder="••••"
-  >
-
-  <br>
-
-  <button class="main-btn" onclick="checkCode()">
-    Unlock my letter ♡
-  </button>
-
-  <p id="error" style="color:#c05278"></p>
-
-  <button class="main-btn" onclick="showPage('welcome')">
-    Go back
-  </button>
-</section>
-
-<!-- PAGE 3: LOVE LETTER -->
-
-<section id="letterPage" class="page">
-
-  <div class="ribbon">❄️ 🎀 ❄️</div>
-
+<header>
+  <div class="rose">🌹 🎀 🌹</div>
   <h1>For My Darling ♡</h1>
+  <p class="subtitle">A little Christmas surprise, just for you.</p>
+  <div class="rose">❄️ 💗 ❄️</div>
+</header>
 
-  <div class="letter">
+<div class="container">
 
-    <h2>To my Da,</h2>
+  <div class="envelope">
+    <div style="font-size:55px;">💌</div>
+    <h2>A Letter For You</h2>
+    <p>Someone special has a message for you...</p>
+    <button onclick="openLetter()">Open my letter ♡</button>
+  </div>
+
+  <div class="letter" id="letter">
+    <h2>To My Darling ♡</h2>
+
+    <p>Hi, da!</p>
 
     <p>
-      Merry Christmas, my love! ❤️
-    </p>
-
-    <p>
-      I made this little website because I wanted
-      to give you something special and different.
-      It's not just a website, but a little place
-      where I can put my love for you.
+      I made this little website just for you.
+      It may not be the most expensive gift,
+      but I hope you can feel how much love
+      I put into making this.
     </p>
 
     <p>
       Thank you for being part of my life.
-      I hope you always remember how special
-      you are to me. Even on ordinary days,
-      you make things feel a little more beautiful.
+      Thank you for all the laughs, silly moments,
+      memories, and little things that make
+      ordinary days feel special.
     </p>
 
     <p>
-      I may not always have the perfect words
-      to express what I feel, but please know
-      that you are loved and appreciated.
+      I know we are not perfect, and there may
+      be days when things are difficult, but
+      I hope we continue choosing each other
+      and growing together.
     </p>
 
     <p>
-      I wish us more memories, laughter,
-      adventures, and Christmases together.
+      This Christmas, I don't need a perfect
+      present. Having you and making more
+      memories with you is already something
+      I am thankful for.
     </p>
 
     <p>
-      Always remember that you have someone
-      who is cheering for you and loving you.
+      I hope you never forget how special you
+      are to me. No matter how simple this
+      little website is, every part of it
+      was made with you in mind.
     </p>
 
-    <h2>With all my love, ♡</h2>
+    <p>
+      I love you, darling. Always remember that. ♡
+    </p>
 
-    <p style="text-align:center">
+    <p style="text-align:right;">
+      With all my love,<br>
       Your favorite person 🎀
     </p>
+  </div>
+
+  <h2 class="section">Our Little Memories ♡</h2>
+  <p>Three moments I want to keep forever.</p>
+
+  <div class="photos">
+
+    <div class="photo">
+      <img src="IMG_2526.jpeg" alt="Our night memory">
+      <p>My favorite memories 🌙</p>
+    </div>
+
+    <div class="photo">
+      <img src="IMG_3719.jpeg" alt="Our selfie">
+      <p>My favorite person 💗</p>
+    </div>
+
+    <div class="photo">
+      <img src="IMG_7028.jpeg" alt="Our classroom memory">
+      <p>Little moments, big love 🎀</p>
+    </div>
 
   </div>
 
-  <h2>Our Little Memories 📸</h2>
+  <div class="rose">🌹 💗 🌹</div>
 
-  <p>Some moments I want to keep forever.</p>
+  <h2 style="color:#c04d79;">Merry Christmas, Darling!</h2>
+  <p>You will always have a special place in my heart. ♡</p>
 
-  <div class="gallery">
-    <div class="photo">♡</div>
-    <div class="photo">♡</div>
-    <div class="photo">♡</div>
-    <div class="photo">♡</div>
-  </div>
+</div>
 
-  <p>More memories with you, please. 🌹</p>
-
-  <div class="ribbon">🎄 ❄️ 🎀 ❄️ 🎄</div>
-
-  <button class="main-btn" onclick="showPage('welcome')">
-    Read again ♡
-  </button>
-
-</section>
+<footer>
+  Made with love, just for you. 🎀<br>
+  Forever your girl ♡
+</footer>
 
 <script>
-
-// CHANGE YOUR SECRET CODE HERE
-const PASSWORD = "1225";
-
-function showPage(id) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function checkCode() {
-  const entered = document.getElementById("secretCode").value;
-
-  if (entered === PASSWORD) {
-    document.getElementById("error").textContent = "";
-    document.getElementById("secretCode").value = "";
-    showPage("letterPage");
-  } else {
-    document.getElementById("error").textContent =
-      "Oops! Try our special code again, darling. ♡";
-  }
-}
-
-// Falling snowflakes
-
-function createSnow() {
+for (let i = 0; i < 25; i++) {
   const snow = document.createElement("div");
-
   snow.className = "snow";
   snow.textContent = "❄";
-
   snow.style.left = Math.random() * 100 + "vw";
-  snow.style.fontSize = (10 + Math.random() * 15) + "px";
-  snow.style.animationDuration = (4 + Math.random() * 5) + "s";
-
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
   document.body.appendChild(snow);
-
-  setTimeout(() => snow.remove(), 9000);
 }
-
-setInterval(createSnow, 350);
-
 </script>
 
 </body>
